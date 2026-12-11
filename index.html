@@ -3,136 +3,171 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JEJAK- Jejaring Alumni dan Karir MAN 1 Kota Cirebon</title>
-    <!-- Google Fonts & FontAwesome untuk Ikon -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <title>JEJAK - Jejaring Alumni dan Karir MAN 1 Kota Cirebon</title>
+    <link rel="icon" type="image/png" href="https://i.ibb.co.com/WpMMdCSW/Blue-and-Yellow-Minimalist-Academy-Logo-20261027-064654-0000.png">
+    
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body, html { 
-            width: 100%; 
-            height: 100%; 
-            overflow: hidden; 
-            background-color: #F8FAFC; 
-            font-family: 'Montserrat', sans-serif; 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #DDE9E9;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
         #loading-screen {
             position: fixed;
             inset: 0;
-            background: linear-gradient(135deg, #F8FAFC 0%, #E6F6F5 100%);
+            background: linear-gradient(135deg, #DDE9E9 0%, #FFF0E8 100%);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             z-index: 999;
             transition: opacity 0.5s ease, visibility 0.5s ease;
+            padding: 16px;
         }
 
         .loading-card {
-            background: white;
-            padding: 40px 32px;
-            border-radius: 24px;
-            box-shadow: 0 15px 35px rgba(0, 163, 158, 0.08);
-            border: 1px solid rgba(0, 163, 158, 0.15);
+            background: #FFFFFF;
+            padding: 38px 28px 34px;
+            border-radius: 28px;
+            box-shadow: 0 25px 60px -15px rgba(30, 37, 56, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.9);
             display: flex;
             flex-direction: column;
             align-items: center;
-            max-width: 340px;
-            width: 90%;
+            max-width: 350px;
+            width: 100%;
             text-align: center;
             position: relative;
             overflow: hidden;
         }
 
         .logo-container {
-            width: 64px;
-            height: 64px;
-            background: #E6F6F5;
-            border-radius: 18px;
+            width: 72px;
+            height: 72px;
+            background: #FFF0E8;
+            border-radius: 22px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 20px;
-            border: 1px solid rgba(0, 163, 158, 0.2);
-            box-shadow: 0 4px 12px rgba(0, 163, 158, 0.1);
+            margin-bottom: 18px;
+            border: 1.5px solid rgba(255, 107, 43, 0.25);
+            box-shadow: 0 10px 25px -5px rgba(255, 107, 43, 0.2);
+            padding: 10px;
         }
 
         .logo-container img {
-            width: 40px;
-            height: 40px;
+            width: 100%;
+            height: 100%;
             object-fit: contain;
         }
 
         .spinner-wrapper {
             position: relative;
-            width: 50px;
-            height: 50px;
-            margin-bottom: 20px;
+            width: 44px;
+            height: 44px;
+            margin-bottom: 16px;
         }
 
         .spinner {
-            width: 50px;
-            height: 50px;
-            border: 4px solid #E2E8F0;
-            border-top: 4px solid #00A39D;
+            width: 44px;
+            height: 44px;
+            border: 4px solid #F1F5F9;
+            border-top: 4px solid #FF6B2B;
+            border-right: 4px solid #1E2538;
             border-radius: 50%;
-            animation: spin 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+            animation: spin 0.85s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
         }
 
-        @keyframes spin { 
-            0% { transform: rotate(0deg); } 
-            100% { transform: rotate(360deg); } 
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
 
         h3 {
-            color: #1E293B;
-            font-weight: 900;
-            font-size: 18px;
-            letter-spacing: 0.1em;
+            color: #1E2538;
+            font-weight: 800;
+            font-size: 20px;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
             margin-bottom: 4px;
         }
 
         .subtitle {
-            color: #00A39D;
+            display: inline-block;
+            background: #DCF278;
+            color: #1E2538;
             font-size: 10px;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 16px;
+            letter-spacing: 0.06em;
+            padding: 4px 12px;
+            border-radius: 9999px;
+            margin-bottom: 14px;
         }
 
         .desc {
-            color: #64748b;
-            font-size: 11px;
+            color: #64748B;
+            font-size: 12px;
             font-weight: 500;
-            line-height: 1.4;
+            line-height: 1.5;
         }
 
-        /* Bar progres halus di bawah kartu */
+        #fallback-btn {
+            display: none;
+            margin-top: 18px;
+            padding: 10px 18px;
+            background: #1E2538;
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 14px;
+            text-decoration: none;
+            transition: background 0.2s ease, transform 0.2s ease;
+            box-shadow: 0 8px 20px -5px rgba(30, 37, 56, 0.25);
+        }
+
+        #fallback-btn:hover {
+            background: #FF6B2B;
+            transform: translateY(-1px);
+        }
+
         .progress-bar-container {
             position: absolute;
             bottom: 0;
             left: 0;
             width: 100%;
             height: 4px;
-            background: #E2E8F0;
+            background: #F1F5F9;
         }
 
         .progress-bar {
             width: 0%;
             height: 100%;
-            background: linear-gradient(90deg, #00A39D, #F5A623);
+            background: linear-gradient(90deg, #FF6B2B, #DCF278, #1E2538);
             animation: progressPulse 2s ease-in-out infinite;
         }
 
         @keyframes progressPulse {
-            0% { width: 10%; }
+            0% { width: 15%; }
             50% { width: 75%; }
             100% { width: 95%; }
         }
-        
+
         iframe {
             width: 100%;
             height: 100%;
@@ -143,20 +178,24 @@
 </head>
 <body>
 
-    <!-- Animasi Loading Awal Estetik -->
+    <!-- Animasi Loading Awal -->
     <div id="loading-screen">
         <div class="loading-card">
             <div class="logo-container">
-                <img src="https://i.ibb.co.com/Q3SqvKBR/KELANA.png" alt="Kelana">
+                <img src="https://i.ibb.co.com/WpMMdCSW/Blue-and-Yellow-Minimalist-Academy-Logo-20261027-064654-0000.png" alt="Logo JEJAK MAN 1 Kota Cirebon">
             </div>
-            
+
             <div class="spinner-wrapper">
                 <div class="spinner"></div>
             </div>
 
             <h3>JEJAK</h3>
             <div class="subtitle">MAN 1 Kota Cirebon</div>
-            <p class="desc">Memuat Sistem Jejaring Alumni dan Karir...</p>
+            <p class="desc">Memuat Portal Jejaring Alumni &amp; Karir...</p>
+
+            <a id="fallback-btn" href="https://script.google.com/macros/s/AKfycbyvzc1WWcnDhLFYDUh_Xb6VITelHbZaW-pG9-AT1wWOuynjJghQQ6MsNQAly1CHIYxE/exec">
+                <i class="fas fa-arrow-up-right-from-square" style="margin-right: 6px;"></i>Buka Langsung Jika Terlalu Lama
+            </a>
 
             <div class="progress-bar-container">
                 <div class="progress-bar"></div>
@@ -164,19 +203,62 @@
         </div>
     </div>
 
-    <!-- Iframe dengan URL Web App Google Apps Script Anda -->
-    <iframe id="app-frame" src="https://script.google.com/macros/s/AKfycbyCBRV9UdQSm50_devTGULfYRU8BObF1_36YjhVD-83FxGrbYfx0ovvQG_kJavsN49L/exec" 
-            onload="const screen = document.getElementById('loading-screen'); screen.style.opacity='0'; setTimeout(()=>screen.style.visibility='hidden', 500);"
-            allow="fullscreen; camera; microphone; clipboard-read; clipboard-write">
+    <!-- Iframe Web App Google Apps Script -->
+    <iframe
+        id="app-frame"
+        src="https://script.google.com/macros/s/AKfycbyvzc1WWcnDhLFYDUh_Xb6VITelHbZaW-pG9-AT1wWOuynjJghQQ6MsNQAly1CHIYxE/exec"
+        onload="selesaiMemuat()"
+        allow="geolocation; fullscreen; camera; microphone; clipboard-read; clipboard-write">
     </iframe>
 
     <script>
-        // Penanganan pengaman jika iframe mendeteksi blokir bingkai dari Google
         const iframe = document.getElementById('app-frame');
-        iframe.onerror = function() {
-            console.warn("Gagal memuat iframe langsung, mengalihkan ke mode langsung...");
+        const loadingScreen = document.getElementById('loading-screen');
+        const fallbackBtn = document.getElementById('fallback-btn');
+
+        function selesaiMemuat() {
+            loadingScreen.style.opacity = '0';
+            setTimeout(function () {
+                loadingScreen.style.visibility = 'hidden';
+            }, 500);
+        }
+
+        // Tampilkan tombol buka langsung jika loading > 6 detik (antisipasi konflik multi-akun Google di HP)
+        setTimeout(function () {
+            if (loadingScreen.style.visibility !== 'hidden') {
+                fallbackBtn.style.display = 'inline-flex';
+                fallbackBtn.style.alignItems = 'center';
+            }
+        }, 6000);
+
+        // Pengaman jika iframe gagal dimuat langsung
+        iframe.onerror = function () {
             window.location.href = iframe.src;
         };
+
+        // Jembatan GPS untuk fitur "Gunakan GPS Saya" di dalam iframe JEJAK
+        window.addEventListener('message', function (event) {
+            if (!event.data || event.data.type !== 'AKSARA_REQUEST_GEO') return;
+
+            if (!navigator.geolocation) {
+                iframe.contentWindow.postMessage({ type: 'AKSARA_GEO_RESULT', error: true }, '*');
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                function (pos) {
+                    iframe.contentWindow.postMessage({
+                        type: 'AKSARA_GEO_RESULT',
+                        lat: pos.coords.latitude,
+                        lng: pos.coords.longitude
+                    }, '*');
+                },
+                function () {
+                    iframe.contentWindow.postMessage({ type: 'AKSARA_GEO_RESULT', error: true }, '*');
+                },
+                { enableHighAccuracy: true, timeout: 8000 }
+            );
+        });
     </script>
 
 </body>
